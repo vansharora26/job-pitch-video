@@ -4,7 +4,7 @@ This skill turns a job description and your resume into a roughly one-minute ani
 
 ## Install
 
-1. Unzip the `job-pitch-video` folder into `~/.claude/skills/`.
+1. Clone it into your skills folder: `git clone https://github.com/vansharora26/job-pitch-video ~/.claude/skills/job-pitch-video`
 2. Install the render tools (first time only):
    ```bash
    cd ~/.claude/skills/job-pitch-video/scripts
