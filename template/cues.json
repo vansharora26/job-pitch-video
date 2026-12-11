@@ -1,0 +1,10 @@
+[
+ {"t":0.2,"sfx":"kick"},{"t":0.7,"sfx":"kick"},{"t":1.2,"sfx":"kick"},
+ {"t":2.5,"sfx":"hit"},
+ {"t":4.1,"sfx":"ding"},{"t":11.1,"sfx":"ding"},{"t":18.1,"sfx":"ding"},{"t":25.1,"sfx":"ding"},
+ {"t":4.6,"sfx":"rise","n":12,"gap":0.27},
+ {"t":32.0,"sfx":"kick","amp":1.2},{"t":32.0,"sfx":"crash"},
+ {"t":38.2,"sfx":"tap"},{"t":39.1,"sfx":"tap"},{"t":40.0,"sfx":"tap"},{"t":41.0,"sfx":"chime"},
+ {"t":44.4,"sfx":"tap"},{"t":44.6,"sfx":"stamp"},{"t":44.65,"sfx":"chime"},
+ {"t":45.6,"sfx":"hit"}
+]

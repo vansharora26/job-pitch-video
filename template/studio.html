@@ -1,0 +1,168 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Colours come from CONFIG.theme (set in the script below). */
+*{box-sizing:border-box;margin:0}
+html,body{width:1280px;height:720px;overflow:hidden;background:var(--bg);color:var(--ink);font-family:Inter,sans-serif}
+body{background-image:radial-gradient(var(--dot) 1px,transparent 1.2px);background-size:22px 22px}
+.mono{font-family:'JetBrains Mono';letter-spacing:.12em;text-transform:uppercase}
+.disp{font-family:Archivo;font-weight:850;font-stretch:106%;letter-spacing:-.02em}
+.hand{font-family:Caveat;font-weight:700}
+.panel{background:#fff;border:1.5px solid var(--ink);border-radius:20px;box-shadow:8px 8px 0 var(--acc)}
+/* cold */
+#cold{position:absolute;inset:0;background:var(--dark);color:#fff;z-index:50;display:flex;align-items:center;justify-content:center}
+#cw{font-size:120px;line-height:1}
+#cline{position:absolute;bottom:150px;width:100%;text-align:center;font:600 30px Inter}
+#ctitle{position:absolute;inset:0;background:var(--dark);display:flex;flex-direction:column;align-items:center;justify-content:center}
+#ctitle .k{font-size:14px;color:#aaa}#ctitle .n{font-size:108px;line-height:1;margin:14px 0}#ctitle .s{font:500 22px Inter;color:#ccc}
+/* cards */
+#cards{position:absolute;inset:0;z-index:10}
+#top{position:absolute;left:60px;right:60px;top:28px;display:flex;justify-content:space-between;align-items:center}
+#top .sh{font-size:12px;color:var(--mute)}
+#chips{display:flex;gap:8px}
+#chips span{font:600 12px 'JetBrains Mono';padding:6px 12px;border-radius:20px;border:1.5px solid #ddd;color:var(--mute);background:#fff}
+#chips span.on{background:var(--acc);color:#fff;border-color:var(--acc)}#chips span.done{color:var(--acc)}
+.cd{position:absolute;inset:0}
+.vis{position:absolute;left:60px;top:96px;width:600px;height:500px;overflow:hidden}
+.rp{position:absolute;left:720px;top:120px;width:500px}
+.rp .no{font-size:13px;color:var(--acc)}
+.rp .ti{font-size:54px;line-height:1.02;margin:12px 0 8px}
+.rp .hk{font-size:34px;color:var(--acc);display:inline-block;transform:rotate(-2deg)}
+.rp .st{font-family:Archivo;font-weight:900;font-stretch:110%;font-size:110px;line-height:1;margin-top:16px;display:inline-block;background:var(--hi);color:var(--ink);padding:0 14px;border-radius:8px}
+.rp .ss{font:500 24px/1.4 Inter;color:#444;margin-top:12px}
+.vh{padding:18px 22px;border-bottom:1.5px solid var(--ink);font-size:12px;color:var(--mute);display:flex;justify-content:space-between}
+.row{display:flex;align-items:center;gap:14px;padding:16px 22px;border-bottom:1.5px solid #eee;font:600 18px Inter}
+.row .ck{width:24px;height:24px;border-radius:7px;border:2px solid #ccc;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.row.ok .ck{background:var(--good);border-color:var(--good)}.row.ok .nm{color:#999;text-decoration:line-through}
+.dg{position:absolute;left:110px;top:100px;display:grid;grid-template-columns:repeat(10,30px);gap:10px}
+.dg i{width:30px;height:30px;border-radius:50%;background:#e8e8e8}.dg i.on{background:var(--acc)}
+.br{margin:26px 30px 0;font:600 16px Inter}.br .tr{height:22px;border-radius:6px;background:#eee;margin-top:6px;overflow:hidden}.br .tr i{display:block;height:100%;background:var(--acc);border-radius:6px}
+.tl{position:absolute;left:40px;top:250px;width:520px;height:4px;background:#e5e5e5}.tl i{position:absolute;left:0;top:0;height:4px;background:var(--acc)}
+.ms{position:absolute;top:-8px;width:20px;height:20px;margin-left:-10px;border-radius:50%;background:#fff;border:3px solid #ccc}.ms.ok{background:var(--acc);border-color:var(--acc)}
+.flag{position:absolute;top:-70px;transform:translateX(-50%);padding:8px 12px;border-radius:10px;background:var(--ink);color:#fff;font:700 15px Inter;white-space:nowrap}
+/* problem */
+#slam{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--acc);color:#fff}
+#slam .k{font-size:15px;opacity:.85}#slam .t{font-size:110px;line-height:1;margin-top:10px}#slam .s{font-size:40px;margin-top:8px}
+#prob{position:absolute;inset:0;z-index:15}
+#pchart{position:absolute;left:60px;top:96px;width:600px;height:500px}
+#pchart .ill{position:absolute;right:18px;bottom:12px;font:italic 500 12px Inter;color:var(--mute)}
+.pp{position:absolute;left:720px;top:110px;width:500px}
+.pp .no{font-size:13px;color:var(--acc)}.pp h2{font-size:48px;line-height:1.03;margin:12px 0 14px}
+.fact{display:inline-block;padding:12px 16px;border-radius:12px;background:#fff;border:1.5px solid #ddd;font:600 17px Inter}
+.fact b{display:block;font:900 32px Archivo}.fact span{display:block;font:500 11px 'JetBrains Mono';color:var(--mute);margin-top:4px}
+.pp p{font:500 24px/1.4 Inter;color:#444;margin-top:14px}
+.step{display:flex;gap:16px;margin-top:24px}.step .nb{width:40px;height:40px;border-radius:12px;background:var(--acc);color:#fff;display:flex;align-items:center;justify-content:center;font:800 18px Archivo;flex:none}
+.step b{font:700 25px Inter;display:block}.step .h{font:500 13px 'JetBrains Mono';color:var(--acc);margin-top:5px;letter-spacing:.06em}
+.kick{margin-top:24px;font-size:38px;color:var(--acc)}
+/* finale */
+#fin{position:absolute;inset:0;z-index:35;background:var(--bg);display:flex;align-items:center;justify-content:center}
+#ask{width:700px;padding:34px 38px}
+#ask .k{font-size:13px;color:var(--acc)}#ask h2{font-size:50px;line-height:1.05;margin:14px 0 8px}#ask p{font:500 21px Inter;color:#555}
+#ask .bt{display:inline-block;margin-top:26px;padding:15px 30px;border-radius:12px;background:var(--good);color:#fff;font:700 19px Inter}
+#stampx{position:absolute;left:700px;top:440px;padding:8px 20px;border:5px solid var(--good);color:var(--good);border-radius:12px;font:900 40px Archivo;background:rgba(255,255,255,.92)}
+#name{position:absolute;inset:0;background:var(--dark);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#name .k{font-size:14px;color:#aaa}#name .n{font-size:104px;line-height:1;margin:14px 0}#name .r{font:500 22px Inter;color:#ddd}
+#name .cta{margin-top:30px;padding:14px 28px;border-radius:12px;background:var(--acc);color:#fff;font:700 19px Inter}
+#name .ft{position:absolute;bottom:34px;font-size:11px;color:#777}
+</style></head><body>
+<div id="cards"><div id="top"><div class="sh mono" id="topl"></div><div id="chips"></div></div></div>
+<div id="prob"><div id="pchart" class="panel"><svg width="600" height="500"><g stroke="#ddd"><line x1="60" y1="420" x2="560" y2="420"/><line x1="60" y1="80" x2="60" y2="420"/></g><path id="pOld" fill="none" stroke-width="4"/><path id="pNew" fill="none" stroke-width="4"/></svg><div class="mono" id="pcap" style="position:absolute;left:24px;top:22px;font-size:12px;color:var(--mute)"></div><div class="ill">illustrative</div></div>
+ <div class="pp" id="pA"></div><div class="pp" id="pB"></div></div>
+<div id="slam"><div class="k mono"></div><div class="t disp"></div><div class="s hand"></div></div>
+<div id="fin"><div id="ask" class="panel"></div><div id="stampx"></div><div id="name"></div></div>
+<div id="cold"><div id="cw" class="disp"></div><div id="cline"></div><div id="ctitle"><div class="k mono"></div><div class="n disp"></div><div class="s"></div></div></div>
+<script>
+/* ================= EDIT THIS BLOCK ONLY =================
+   Every number and claim must come from the candidate's real resume.
+   Company facts need a source shown on screen. Anything made up = label it "illustrative". */
+const CONFIG={
+  theme:{bg:'#F4F3EE',dot:'#dcdad1',ink:'#141414',mute:'#7A786F',acc:'#2D5BFF',hi:'#FFD814',good:'#16A34A',dark:'#111'},
+  company:'ACME', role:'Program Manager', name:'YOUR NAME',
+  cold:{words:['Word.','Word.','Word.'], line:'One short line that sets up the concept.'},
+  title:{kicker:'Applying for ROLE · COMPANY', sub:'one-line tagline'},
+  topLabel:'Concept label · e.g. Daily brief',
+  // 4 cards. vis: 'timeline' | 'checklist' | 'dots' | 'bars'
+  cards:[
+    {chip:'OWN',no:'JD value 1',title:'Short title.',hand:'tiny aside.',stat:'2/2',sub:'One short line of proof.',vis:'timeline',data:{label:'Launch timeline',flags:[[5,'Launch A ✓'],[11,'Launch B ✓']]}},
+    {chip:'DATA',no:'JD value 2',title:'Short title.',hand:'tiny aside.',stat:'10+',sub:'One short line of proof.',vis:'bars',data:{label:'Dashboard',bars:[['Team A',.9],['Team B',.7],['Team C',.5],['Team D',.8]]}},
+    {chip:'FIX',no:'JD value 3',title:'Short title.',hand:'tiny aside.',stat:'200+',sub:'One short line of proof.',vis:'checklist',data:{label:'Tracker',items:['Item one','Item two','Item three','Item four','Item five']}},
+    {chip:'TEAM',no:'JD value 4',title:'Short title.',hand:'tiny aside.',stat:'100+',sub:'One short line of proof.',vis:'dots',data:{label:'People trained'}}
+  ],
+  problem:{slam:['One more thing','DAY 1','a problem I would solve'], chartLabel:'Metric over time',
+    head:'A real problem they have.', fact:['250,000+','what the number means','SOURCE: PUBLICATION, DATE'], question:'The question I would chase?',
+    planHead:'My first 90 days', steps:[['Step one','LIKE MY X AT Y'],['Step two','LIKE MY X AT Y'],['Step three','LIKE MY X AT Y']], kicker:'Short kicker line.'},
+  ask:{kicker:'1 decision needs you', head:'Hire someone who ships?', sub:'three · short · traits', button:'Approve ✓', stamp:'APPROVED'},
+  card:{line:'Role · years · company', cta:"Let's talk →"}
+};
+/* ======================================================== */
+const T=CONFIG.theme; for(const k in T) document.documentElement.style.setProperty('--'+k,T[k]);
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const eo=x=>1-Math.pow(1-clamp(x),3), eio=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const back=x=>{x=clamp(x);const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const press=(t,at)=>1-.1*Math.sin(Math.PI*clamp((t-at)/.18));
+// timing (seconds). Slow + short text reads best: ~7s per card.
+const C0=4, CL=7, NC=CONFIG.cards.length, PB=C0+NC*CL, FIN=PB+10, TOTAL=FIN+8;
+window.TIMING={C0,CL,PB,FIN,TOTAL};
+// build DOM
+$('topl').textContent=CONFIG.topLabel;
+$('chips').innerHTML=CONFIG.cards.map(c=>`<span>${c.chip}</span>`).join('');
+$('cards').insertAdjacentHTML('beforeend',CONFIG.cards.map((c,i)=>{
+  let v='';const d=c.data||{};
+  if(c.vis==='timeline') v=`<div class="vh mono"><span>${d.label}</span><span>12 milestones</span></div><div class="tl"><i></i>${Array.from({length:12},(_,k)=>`<div class="ms" style="left:${k/11*100}%"></div>`).join('')}${(d.flags||[]).map(f=>`<div class="flag" style="left:${f[0]/11*100}%" data-at="${f[0]}">${f[1]}</div>`).join('')}</div>`;
+  if(c.vis==='checklist') v=`<div class="vh mono"><span>${d.label}</span><span>${d.items.length} items</span></div>`+d.items.map(x=>`<div class="row"><div class="ck">✓</div><div class="nm">${x}</div></div>`).join('');
+  if(c.vis==='dots') v=`<div class="vh mono"><span>${d.label}</span><span>100</span></div><div class="dg">${'<i></i>'.repeat(100)}</div>`;
+  if(c.vis==='bars') v=`<div class="vh mono"><span>${d.label}</span><span>live</span></div>`+d.bars.map(b=>`<div class="br">${b[0]}<div class="tr"><i data-w="${b[1]}"></i></div></div>`).join('');
+  return `<div class="cd" id="c${i}"><div class="vis panel">${v}</div><div class="rp"><div class="no mono">${c.no}</div><div class="ti disp">${c.title}</div><div class="hk hand">${c.hand}</div><br><div class="st">${c.stat}</div><div class="ss">${c.sub}</div></div></div>`}).join(''));
+const P=CONFIG.problem;
+$('pcap').textContent=P.chartLabel;
+$('pA').innerHTML=`<div class="no mono">${P.slam[1]} · the problem</div><h2 class="disp">${P.head}</h2><div class="fact"><b>${P.fact[0]}</b>${P.fact[1]}<span>${P.fact[2]}</span></div><p>${P.question}</p>`;
+$('pB').innerHTML=`<div class="no mono">The plan</div><h2 class="disp">${P.planHead}</h2>`+P.steps.map((s,i)=>`<div class="step"><div class="nb">${i+1}</div><div><b>${s[0]}</b><div class="h">${s[1]}</div></div></div>`).join('')+`<div class="kick hand">${P.kicker}</div>`;
+const sl=$('slam').children; sl[0].textContent=P.slam[0]; sl[1].textContent=P.slam[1]; sl[2].textContent=P.slam[2];
+const A=CONFIG.ask; $('ask').innerHTML=`<div class="k mono">${A.kicker}</div><h2 class="disp">${A.head}</h2><p>${A.sub}</p><div class="bt">${A.button}</div>`; $('stampx').textContent=A.stamp;
+$('name').innerHTML=`<div class="k mono">Applying to ${CONFIG.company} · ${CONFIG.role}</div><div class="n disp">${CONFIG.name.toUpperCase()}</div><div class="r">${CONFIG.card.line}</div><div class="cta">${CONFIG.card.cta}</div><div class="ft mono">An independent application · not affiliated with ${CONFIG.company}</div>`;
+const ct=$('ctitle').children; ct[0].textContent=CONFIG.title.kicker; ct[1].textContent=CONFIG.name.toUpperCase(); ct[2].textContent=CONFIG.title.sub;
+const X=x=>60+500*x, Y=v=>420-320*v; const curve=(f,u)=>{let d='';for(let x=0;x<=u+1e-9;x+=.02)d+=(x?'L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1);return d};
+const oldF=x=>.1+.85*Math.exp(-x*4.5), newF=x=>.3+.65*Math.exp(-x*2);
+
+window.render=function(t){
+  // cold open 0–4: three word slams, a line, then the title
+  const cold=$('cold'); cold.style.display=t<C0+.05?'flex':'none'; cold.style.transform=`translateY(${-eio((t-(C0-.45))/.45)*100}%)`;
+  const W=CONFIG.cold.words; const wi=Math.min(W.length-1,Math.floor((t-.2)/.5)); const cw=$('cw');
+  cw.textContent=t>=.2&&t<1.75?W[wi]:''; cw.style.transform=`scale(${1.3-.3*eo(((t-.2)%.5)/.12)})`;
+  $('cline').textContent=CONFIG.cold.line; $('cline').style.opacity=t>=1.75&&t<2.5?eo((t-1.75)/.2):0;
+  const tk=eo((t-2.5)/.4); $('ctitle').style.display=t>=2.45?'flex':'none'; $('ctitle').style.opacity=tk;
+  // cards
+  const cs=$('cards'); cs.style.display=t>=C0-.4&&t<PB+.6?'block':'none'; cs.style.opacity=clamp((t-(C0-.4))/.4)*(1-eio((t-PB)/.4));
+  const ci=Math.min(NC-1,Math.max(0,Math.floor((t-C0)/CL)));
+  [...$('chips').children].forEach((c,i)=>c.className=i<ci||t>=PB?'done':(i===ci&&t>=C0?'on':''));
+  CONFIG.cards.forEach((c,i)=>{const e=$('c'+i), st=C0+i*CL, en=st+CL, vis=t>=st-.3&&t<en+.3; e.style.display=vis?'block':'none'; if(!vis)return;
+    const lt=t-st, inn=eo((lt+.3)/.6), out=eio((t-(en-.4))/.45);
+    e.style.transform=`translateX(${(1-inn)*120-out*160}px)`; e.style.opacity=clamp((lt+.3)/.3)*(1-out);
+    [...e.querySelector('.rp').children].forEach((k,j)=>{const a=eo((lt-.15-j*.22)/.45); k.style.opacity=a; k.style.transform=(k.classList.contains('hk')?'rotate(-2deg) ':'')+`translateY(${(1-a)*18}px)`});
+    const vv=e.querySelector('.vis');
+    if(c.vis==='timeline'){const p=eio((lt-.6)/3.2); vv.querySelector('.tl i').style.width=p*100+'%'; vv.querySelectorAll('.ms').forEach((m,k)=>m.className='ms'+(p>0&&p>=k/11-.001?' ok':'')); vv.querySelectorAll('.flag').forEach(f=>{const at=.6+3.2*(+f.dataset.at/11); const k=back((lt-at)/.35); f.style.opacity=clamp((lt-at)/.1); f.style.transform=`translateX(${+f.dataset.at>=10?-88:-50}%) translateY(${(1-k)*16}px)`})}
+    if(c.vis==='checklist') vv.querySelectorAll('.row').forEach((r,k)=>r.className='row'+(lt>=.9+k*.6?' ok':''));
+    if(c.vis==='dots'){const f=Math.round(eio((lt-.6)/3.2)*100); vv.querySelectorAll('.dg i').forEach((d,k)=>d.className=k<f?'on':'')}
+    if(c.vis==='bars') vv.querySelectorAll('.tr i').forEach((b,k)=>b.style.width=(+b.dataset.w*100*eo((lt-.6-k*.2)/.6))+'%');
+  });
+  // problem slam + section (10s)
+  const s=$('slam'); const sv=t>=PB-.05&&t<PB+1.6; s.style.display=sv?'flex':'none';
+  if(sv){const lt=t-PB, out=eio((lt-1.25)/.35); s.style.clipPath=`circle(${eo(lt/.35)*150*(1-out)}% at 50% 50%)`; [...s.children].forEach((c,j)=>{const a=back((lt-.12-j*.12)/.3); c.style.opacity=clamp((lt-.12-j*.12)/.1)*(1-out); c.style.transform=`scale(${1.3-.3*a})`})}
+  const pr=$('prob'); const pv=t>=PB+1.2&&t<FIN+.5; pr.style.display=pv?'block':'none';
+  if(pv){const lt=t-PB; pr.style.opacity=1-eio((t-FIN)/.4);
+    const ck=eo((lt-1.3)/.45); $('pchart').style.opacity=ck; $('pchart').style.transform=`translateY(${(1-ck)*30}px)`;
+    const o=$('pOld'); o.setAttribute('d',curve(oldF,eio((lt-1.6)/1.8))); o.setAttribute('stroke',T.acc==='#E5484D'?'#999':'#E5484D'); o.style.opacity=lt>7?.35:1;
+    const n=$('pNew'); n.setAttribute('d',lt>6.8?curve(newF,eio((lt-6.8)/1.6)):''); n.setAttribute('stroke',T.good);
+    const a=$('pA'); a.style.display=lt<5.6?'block':'none'; [...a.children].forEach((c,j)=>{const k=eo((lt-1.4-j*.35)/.45), out=eio((lt-5.2)/.35); c.style.opacity=k*(1-out); c.style.transform=`translateY(${(1-k)*20}px)`});
+    const b=$('pB'); b.style.display=lt>=5.4?'block':'none'; [...b.children].forEach((c,j)=>{const at=j<2?5.5+j*.15:(j<2+P.steps.length?6.2+(j-2)*.9:9.0); const k=eo((lt-at)/.45); c.style.opacity=k; c.style.transform=(c.classList.contains('kick')?'rotate(-2deg) ':'')+`translateX(${(1-k)*30}px)`});}
+  // finale (8s): decision card, click, stamp, name card
+  const f=$('fin'); f.style.display=t>=FIN?'flex':'none';
+  if(t>=FIN){const lt=t-FIN; f.style.opacity=clamp(lt/.35);
+    const ak=back((lt-.1)/.5); $('ask').style.transform=`translateY(${(1-ak)*40}px)`; [...$('ask').children].forEach((c,j)=>c.style.opacity=eo((lt-.3-j*.3)/.4));
+    $('ask').querySelector('.bt').style.transform=`scale(${press(t,FIN+2.4)})`;
+    const sk=clamp((lt-2.6)/.18); $('stampx').style.opacity=sk; $('stampx').style.transform=`rotate(-8deg) scale(${1.8-.8*eo(sk)})`;
+    const nm=$('name'); nm.style.clipPath=`circle(${eio((lt-3.6)/.6)*150}% at 50% 50%)`; [...nm.children].forEach((c,j)=>{const k=eo((lt-4-j*.25)/.45); c.style.opacity=k; c.style.transform=`translateY(${(1-k)*18}px)`});}
+};
+render(0);
+</script></body></html>
